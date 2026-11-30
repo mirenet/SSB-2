@@ -140,7 +140,8 @@ public class MainActivity extends AppCompatActivity {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private ValueCallback<Uri[]> uploadMessage;
     private volatile boolean buildCancelled = false;
-
+    private volatile String lastEffectivePkg;
+    
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -424,7 +425,31 @@ public class MainActivity extends AppCompatActivity {
 
             String effectivePkg = packageName;
             if (oldPackage != null && !oldPackage.isEmpty()) {
-                effectivePkg = fitToExactUtf8Bytes(packageName, oldPackage, '_');
+                int targetLen = oldPackage.getBytes(StandardCharsets.UTF_8).length;
+                String cleanBase = packageName.replaceAll("_+$", "");
+                if (cleanBase.isEmpty()) {
+                    cleanBase = packageName;
+                }
+
+                String withSep = cleanBase + "_";
+                StringBuilder sb = new StringBuilder();
+
+                for (int i = 0; i < withSep.length() && sb.length() < targetLen; i++) {
+                    sb.append(withSep.charAt(i));
+                }
+                while (sb.length() < targetLen) {
+                    sb.append('x');
+                }
+
+                if (sb.length() > cleanBase.length() + 1) {
+                    int lastIdx = sb.length() - 1;
+                    char nextEnd = (lastEffectivePkg != null && lastEffectivePkg.length() == sb.length()
+                            && lastEffectivePkg.charAt(lastIdx) == 'x') ? '_' : 'x';
+                    sb.setCharAt(lastIdx, nextEnd);
+                }
+
+                effectivePkg = sb.toString();
+                lastEffectivePkg = effectivePkg;
             }
 
             String effectiveLabel = cleanLabel;
