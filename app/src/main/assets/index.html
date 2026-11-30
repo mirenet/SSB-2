@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Build App</title>
+    <style>
+        :root {
+            --main-background: #070707;
+            --btn-accent: #CBD868;
+            --status-green: #5CC471;
+        }
+
+        html, body {
+            color-scheme: dark;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: Inter, Arial, sans-serif;
+            background: var(--main-background);
+            color: #DADADA;
+            overflow: hidden;
+            user-select: none;
+            box-sizing: border-box;
+        }
+
+        button, input, textarea {
+            -webkit-tap-highlight-color: transparent !important;
+        }
+
+        button:focus, button:active, input:focus, textarea:focus {
+            outline: none !important;
+        }
+
+        .screen-container {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            height: 100dvh;
+            background: var(--main-background);
+            padding: 14px 16px 16px;
+            box-sizing: border-box;
+            overflow: hidden;
+            word-wrap: break-word;
+            gap: 13px;
+        }
+
+        .screen-header {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .screen-header h3 {
+            font-size: 20px;
+            font-weight: 500;
+            color: #CBD868;
+            margin: 0 0 0 2px;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .settings-icon-btn {
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            margin-right: 3.5px;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, transform 0.12s, color 0.15s;
+            padding: 0;
+            background: #1a1a1a;
+            color: #CBD868;
+            box-shadow: 0 0 0 0.6px #555555;
+        }
+
+        .settings-icon-btn:hover {
+            background: #2a2a2a;
+        }
+
+        .settings-icon-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .input-group + .input-group {
+            margin-top: 2px;
+        }
+
+        .input-group label {
+            color: #9E9DA4;
+            font-size: 12.5px;
+            font-weight: 500;
+            margin-left: 4.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 13px;
+            border-radius: 10px;
+            background: #121212;
+            color: #DADADA;
+            border: none;
+            box-sizing: border-box;
+            font-size: 14.5px;
+            box-shadow: 0 0 0 0.6px #555555;
+            font-family: Inter, Arial, sans-serif;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .input-field.with-icon {
+            padding-right: 46px;
+        }
+
+        .input-field:focus {
+            outline: 1px solid #888888 !important;
+            box-shadow: 0 0 0 0.8px #606060 !important;
+            color: #DADADA;
+        }
+
+        .input-field::placeholder {
+            color: #555555;
+        }
+
+        .build-settings-dropdown .input-field {
+            background-color: #121212;
+            color: #7F9BAA;
+            box-shadow: 0 0 0 0.8px rgba(102, 118, 126, 0.45);
+            padding: 10px 11px;
+            font-size: 12px;
+        }
+
+        .build-settings-dropdown .input-field:focus {
+            outline: 1px solid rgba(102, 118, 126, 0.65) !important;
+            box-shadow: 0 0 0 0.8px rgba(102, 118, 126, 0.45) !important;
+            color: #7F9BAA;
+        }
+
+        .build-settings-dropdown .input-field::placeholder {
+            color: #47464b;
+        }
+
+        #sdkMin {
+            margin-bottom: 14px;
+        }
+
+        .icon-preview-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background: #1a1a1a;
+            border: none;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            padding: 0;
+            color: #8B8B8B;
+            box-shadow: 0 0 0 0.6px #555555;
+        }
+
+        .icon-preview-btn:hover {
+            background: #2a2a2a;
+            color: #CBD868;
+        }
+
+        .icon-preview-btn svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon-preview-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .modal .row {
+            margin-top: 16px;
+        }
+
+        .row button {
+            flex: 1 1 0;
+            width: 0;
+            min-width: 30%;
+            max-width: 60%;
+            box-sizing: border-box;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: Inter, Arial, sans-serif;
+            font-weight: 600;
+            font-size: 14.5px;
+            background-color: var(--btn-accent);
+            color: #555;
+            transition: filter 0.15s, box-shadow 0.15s;
+        }
+
+        .modal .row button {
+            padding: 12px;
+            font-family: Inter, Arial, sans-serif;
+            font-weight: 600;
+            font-size: 14.5px;
+            background-color: var(--btn-accent) !important;
+            color: #555 !important;
+            outline: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .row button:hover {
+                filter: brightness(1.25);
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        .row button:active {
+            filter: brightness(1.25);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .row button.btn-clear-red {
+            background-color: #DA2F31;
+            color: #FFFFFF;
+        }
+
+        .modal .row button.btn-close-red {
+            background-color: #DA2F31 !important;
+            color: #FFFFFF !important;
+        }
+
+        .mask-text, .modal .mask-text {
+            color: #555;
+            filter: brightness(0);
+            pointer-events: none;
+        }
+
+        .status-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            margin: 2px 2px 0 4.5px;
+            flex-shrink: 0;
+        }
+
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-divider {
+            height: 1px;
+            width: calc(100% - 10px);
+            background-color: #1A1A1A;
+            margin: 0 5px;
+            flex-shrink: 0;
+        }
+
+        .status {
+            font-size: 14px;
+            font-weight: 600;
+            color: #D94242;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #333;
+            border-top: 2px solid var(--status-green);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .code-icon-btn {
+            background: transparent;
+            border: none;
+            color: #6CC471;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, color 0.15s;
+            padding: 0;
+            border-radius: 6px;
+        }
+
+        .code-icon-btn:hover {
+            color: #85B570;
+            background: rgba(97, 138, 81, 0.25);
+        }
+
+        .code-icon-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .build-settings-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 34px;
+            background-color: var(--main-background);
+            border-radius: 10px;
+            padding: 13px 12px;
+            width: 154px;
+            box-shadow: 0 0 0 0.8px rgba(102, 118, 126, 0.65);
+            z-index: 100;
+            box-sizing: border-box;
+        }
+
+        .logs-section {
+            flex: 1;
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .logs-section label {
+            color: #A2ADD0;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 5.5px;
+            flex-shrink: 0;
+        }
+
+        .logs-box {
+            flex: 1;
+            min-height: 0;
+            font-family: monospace;
+            font-size: 12.5px;
+            color: #7F9BAA;
+            background-color: #111;
+            padding: 11px 12px;
+            border-radius: 10px;
+            line-height: 1.45;
+            overflow-y: auto;
+            box-sizing: border-box;
+            width: 100%;
+            box-shadow: 0 0 0 0.6px #555555;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .btn-install-full {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            cursor: not-allowed;
+            font-weight: 600;
+            font-size: 14.5px;
+            background-color: var(--btn-accent);
+            color: #555;
+            opacity: 0.25;
+            transition: opacity 0.2s, filter 0.15s, box-shadow 0.15s;
+            flex-shrink: 0;
+        }
+
+        .btn-install-full.active {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-install-full.active:hover {
+                filter: brightness(1.25);
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        .modal {
+            --btn-accent: #CBD868;
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            box-sizing: border-box;
+            z-index: 200;
+        }
+
+        .modal .popup {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            position: relative;
+            width: calc(100% - 32px);
+            max-width: 340px;
+            background: #1a1a1c;
+            border-radius: 10px;
+            border: none;
+            padding: 22px 18px;
+            box-shadow: 0 0 0 0.9px #7C874F;
+            box-sizing: border-box;
+            overflow: hidden;
+            word-wrap: break-word;
+        }
+
+        #configModal {
+            padding-bottom: 16px !important;
+        }
+
+        .config-editor-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        #configModal textarea {
+            width: 100%;
+            height: 260px;
+            min-height: 140px;
+            max-height: 60dvh;
+            background: #111;
+            color: #7F9BAA;
+            border: 1.5px solid #555b35;
+            border-radius: 8px;
+            padding: 10px 28px 24px 10px;
+            font-family: monospace;
+            font-size: 12.5px;
+            line-height: 1.45;
+            box-sizing: border-box;
+            outline: none;
+            resize: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .config-resize-handle {
+            position: absolute;
+            right: 0.6px;
+            bottom: 3px;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            cursor: ns-resize;
+            touch-action: none;
+            color: #7C874F;
+            opacity: 0.92;
+            pointer-events: auto;
+        }
+
+        .config-resize-handle svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 1.85;
+            stroke-linecap: round;
+            fill: none;
+        }
+
+        .modal .popup-header {
+            display: flex;
+            align-items: center;
+            margin: -10px 0 20px;
+            width: 100%;
+        }
+
+        .modal .popup h3 {
+            margin: -0.8px 0 4px;
+            color: #CBD868;
+            font-size: 17px;
+            font-weight: 600;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        #configModal .popup-header {
+            position: relative;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        #configModal .popup-header h3 {
+            text-align: center !important;
+            margin: 0 !important;
+            flex-grow: 1;
+        }
+
+        #configModal .row {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="screen-container">
+        <div class="screen-header">
+            <h3>Build App</h3>
+            <div class="action-buttons">
+                <button type="button" class="settings-icon-btn" id="openConfigModal" title="App Config">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l-.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l-.06-.06a2 2 0 0 1 2.83 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="appName">Enter Name</label>
+            <input type="text" id="appName" class="input-field" value="" placeholder="App name">
+        </div>
+
+        <div class="input-group">
+            <label for="appPackage">Package</label>
+            <input type="text" id="appPackage" class="input-field" value="" placeholder="com.example.app" autocapitalize="none" autocorrect="off">
+        </div>
+
+        <div class="input-group">
+            <label for="appUrl">Url Address</label>
+            <div class="input-wrapper">
+                <input type="text" id="appUrl" class="input-field with-icon" value="" placeholder="https://example.com" autocapitalize="none" autocorrect="off">
+                <button type="button" class="icon-preview-btn" id="iconInputBtn" onclick="document.getElementById('iconFileInput').click()" title="Select app icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <input type="file" id="iconFileInput" accept="image/*" style="display: none;" onchange="previewIcon(event)">
+        </div>
+
+        <div class="row">
+            <button type="button" id="btnCreate" onclick="startBuild()"><span class="mask-text">Create</span></button>
+            <button type="button" id="btnCancel" class="btn-clear-red" onclick="resetBuild()">Clear</button>
+        </div>
+
+        <div class="status-container">
+            <div class="status-left">
+                <div class="status" id="statusText">Status: OFF</div>
+                <div class="spinner" id="spinner"></div>
+            </div>
+
+            <button type="button" class="code-icon-btn" id="openBuildSettings" title="SDK min/max" onclick="toggleBuildSettings(event)">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/>
+                    <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>
+                </svg>
+            </button>
+
+            <div class="build-settings-dropdown" id="buildSettingsDropdown">
+                <input type="text" id="sdkMin" class="input-field" placeholder="24" oninput="autoSaveSettings()">
+                <input type="text" id="sdkMax" class="input-field" placeholder="35" oninput="autoSaveSettings()">
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="logs-section">
+            <label for="logsBox">Build Logs →</label>
+            <div class="logs-box" id="logsBox">Local APK builder ready.. <br>Source: assets/skeleton.apk..<br>Click "Create" to build and sign APK..</div>
+        </div>
+
+        <button type="button" class="btn-install-full" id="installBtn" disabled onclick="installApp()">
+            <span class="mask-text">Install APK</span>
+        </button>
+    </div>
+
+    <div class="modal" id="configModalOverlay">
+        <div class="popup" id="configModal">
+            <div class="popup-header">
+                <h3>Config..</h3>
+            </div>
+            <div class="config-editor-wrap">
+                <textarea id="configContent"></textarea>
+                <div class="config-resize-handle" id="configResizeHandle" title="Resize vertically">
+                    <svg viewBox="0 0 20 20" width="20" height="20">
+                        <line x1="2" y1="18" x2="18" y2="2"/>
+                        <line x1="7" y1="18" x2="18" y2="7"/>
+                        <line x1="12" y1="18" x2="18" y2="12"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="row">
+                <button type="button" id="saveConfig"><span class="mask-text">Save</span></button>
+                <button type="button" id="closeModal" class="btn-close-red">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STATUS_GREEN = "#6CC471";
+        const STATUS_RED = "#D94242";
+        const CONFIG_STORAGE_KEY = "appConfigText";
+        const CONFIG_INIT_KEY = "appConfigInitialized";
+        const ICON_DEBOUNCE_MS = 3000;
+        const DEFAULT_ICON_SVG = `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
+
+        let selectedApkName = "assets/skeleton.apk";
+        let importedApkBase64 = "";
+        let selectedIconBase64 = "";
+        let manualIconSelected = false;
+        let lastFetchedDomain = "";
+        let isFetchingIcon = false;
+        let iconFetchTimer = null;
+        let maxPackageLength = null;
+        let maxLabelLength = null;
+        let skeletonConfigText = "";
+
+        function setStatusState(text, color, showSpinner) {
+            const statusText = document.getElementById('statusText');
+            const spinner = document.getElementById('spinner');
+            statusText.textContent = text;
+            statusText.style.color = color;
+            spinner.style.borderTopColor = STATUS_GREEN;
+            spinner.style.display = showSpinner ? "block" : "none";
+        }
+
+        function setInitialLogs() {
+            const logsBox = document.getElementById('logsBox');
+            if (logsBox) {
+                logsBox.innerHTML = 'Local APK builder ready.. <br>Source: assets/skeleton.apk..<br>Click "Create" to build and sign APK..';
+                logsBox.scrollTop = 0;
+            }
+        }
+
+        function getSavedOrSkeletonConfig() {
+            const savedConfig = localStorage.getItem(CONFIG_STORAGE_KEY);
+            if (typeof savedConfig === "string" && savedConfig.trim().length > 0) {
+                return savedConfig;
+            }
+            return skeletonConfigText;
+        }
+
+        function resetConfigToSkeletonDefault() {
+            localStorage.removeItem(CONFIG_STORAGE_KEY);
+            localStorage.removeItem(CONFIG_INIT_KEY);
+            const cfgTextarea = document.getElementById('configContent');
+            if (cfgTextarea && skeletonConfigText) {
+                cfgTextarea.value = skeletonConfigText;
+            }
+            if (window.AndroidBridge && typeof window.AndroidBridge.requestDefaultConfig === "function") {
+                window.AndroidBridge.requestDefaultConfig();
+            }
+        }
+
+        function setIconPreview(dataUrl, active) {
+            const btn = document.getElementById('iconInputBtn');
+            if (!btn) return;
+            btn.innerHTML = active && dataUrl ? `<img src="${dataUrl}" alt="Icon">` : DEFAULT_ICON_SVG;
+            btn.style.boxShadow = active && dataUrl ? "0 0 0 0.6px #CBD868" : "0 0 0 0.6px #555555";
+        }
+
+        function applyAutoIcon(dataUrl) {
+            if (manualIconSelected) return;
+            selectedIconBase64 = dataUrl;
+            setIconPreview(selectedIconBase64, true);
+        }
+
+        function clearIconPreview() {
+            selectedIconBase64 = "";
+            manualIconSelected = false;
+            setIconPreview("", false);
+        }
+
+        function normalizeUrlString(rawUrl, enforceHttps = false) {
+            if (!rawUrl) return "";
+            let val = rawUrl.replace(/^(\s*)([A-Z])/, (_, prefix, firstChar) => prefix + firstChar.toLowerCase());
+            if (!enforceHttps) {
+                return val;
+            }
+
+            const trimmed = val.trim();
+            if (!trimmed) return "";
+
+            if (/^https?:\/\//i.test(trimmed)) {
+                return trimmed.replace(/^http:\/\//i, "http://").replace(/^https:\/\//i, "https://");
+            }
+
+            if (trimmed.startsWith("//")) {
+                return "https:" + trimmed;
+            }
+
+            return "https://" + trimmed;
+        }
+
+        function normalizeUrlInput(enforceHttps = false) {
+            const urlInput = document.getElementById('appUrl');
+            if (!urlInput) return "";
+            if (enforceHttps) {
+                return normalizeUrlString(urlInput.value, true);
+            }
+
+            const prevVal = urlInput.value;
+            const normalized = normalizeUrlString(prevVal, false);
+            if (prevVal !== normalized) {
+                const start = urlInput.selectionStart;
+                const end = urlInput.selectionEnd;
+                urlInput.value = normalized;
+                if (typeof start === "number" && typeof end === "number") {
+                    urlInput.setSelectionRange(start, end);
+                }
+            }
+            return urlInput.value;
+        }
+
+        function normalizePackageInput() {
+            const pkgInput = document.getElementById('appPackage');
+            if (!pkgInput) return "";
+            const lowerVal = pkgInput.value.toLowerCase();
+            if (pkgInput.value !== lowerVal) {
+                const start = pkgInput.selectionStart;
+                const end = pkgInput.selectionEnd;
+                pkgInput.value = lowerVal;
+                if (typeof start === "number" && typeof end === "number") {
+                    pkgInput.setSelectionRange(start, end);
+                }
+            }
+            return pkgInput.value;
+        }
+
+        function extractValidDomain(rawUrl) {
+            let val = (rawUrl || "").trim();
+            if (!val || /\s/.test(val) || val.endsWith(".")) return "";
+            if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(val)) {
+                val = "https://" + val;
+            }
+            try {
+                const parsed = new URL(val);
+                if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+                const host = parsed.hostname.toLowerCase().replace(/\.+$/, "");
+                const parts = host.split(".");
+                if (parts.length < 2) return "";
+                const labelRegex = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+                if (!parts.every((part) => labelRegex.test(part)) || !/^[a-z]{2,24}$/.test(parts[parts.length - 1])) {
+                    return "";
+                }
+                return host;
+            } catch {
+                return "";
+            }
+        }
+
+        function scheduleIconFetch(rawUrl) {
+            if (iconFetchTimer) {
+                clearTimeout(iconFetchTimer);
+                iconFetchTimer = null;
+            }
+            if (manualIconSelected) return;
+            const domain = extractValidDomain(rawUrl);
+            if (!domain || (domain === lastFetchedDomain && selectedIconBase64)) return;
+            iconFetchTimer = setTimeout(() => triggerIconFetch(rawUrl), ICON_DEBOUNCE_MS);
+        }
+
+        function blobToDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve(r.result);
+                r.onerror = reject;
+                r.readAsDataURL(blob);
+            });
+        }
+
+        function getImageSize(dataUrl) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve({ ok: true, width: img.naturalWidth || 1, height: img.naturalHeight || 1 });
+                img.onerror = () => resolve({ ok: false, width: 0, height: 0 });
+                img.src = dataUrl;
+            });
+        }
+
+        async function fetchImageCandidate(url) {
+            try {
+                const res = await fetch(url);
+                if (res.ok) {
+                    const blob = await res.blob();
+                    if (blob && blob.size > 0) {
+                        const dataUrl = await blobToDataUrl(blob);
+                        const dims = await getImageSize(dataUrl);
+                        if (dims.ok && dims.width > 0 && dims.height > 0 && typeof dataUrl === "string" && dataUrl.startsWith("data:")) {
+                            return { dataUrl, width: dims.width, height: dims.height };
+                        }
+                    }
+                }
+            } catch {}
+
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const w = img.naturalWidth || 1;
+                    const h = img.naturalHeight || 1;
+                    try {
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                        resolve({ dataUrl: canvas.toDataURL("image/png"), width: w, height: h });
+                    } catch {
+                        resolve({ dataUrl: url, width: w, height: h });
+                    }
+                };
+                img.onerror = () => resolve(null);
+                img.src = url;
+            });
+        }
+
+        async function tryCandidates(urls, sourceLabel) {
+            for (const url of urls) {
+                if (manualIconSelected) return false;
+                const found = await fetchImageCandidate(url);
+                if (found && typeof found.dataUrl === "string") {
+                    applyAutoIcon(found.dataUrl);
+                    appendLog(`[INFO] Icon (${found.width}x${found.height}) loaded from ${sourceLabel}.`);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        async function triggerIconFetch(rawUrl) {
+            if (manualIconSelected || isFetchingIcon) return;
+
+            const domain = extractValidDomain(rawUrl);
+            if (!domain) return;
+            if (domain === lastFetchedDomain && selectedIconBase64) return;
+
+            isFetchingIcon = true;
+            lastFetchedDomain = domain;
+            appendLog(`[INFO] Fetching icon for ${domain}...`);
+
+            const enc = encodeURIComponent(domain);
+
+            const googleUrls = [
+                `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${enc}&size=256`,
+                `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${enc}&size=256`,
+                `https://www.google.com/s2/favicons?domain=${enc}&sz=256`
+            ];
+
+            const runUrls = [
+                `https://favicon.run/favicon?domain=${enc}&sz=256`
+            ];
+
+            const imUrls = [
+                `https://a.favicon.im/${enc}?larger=true`,
+                `https://a.favicon.im/${enc}`
+            ];
+
+            const nativeUrls = [
+                `https://${domain}/favicon.ico`,
+                `http://${domain}/favicon.ico`
+            ];
+
+            try {
+                if (await tryCandidates(googleUrls, "Google")) return;
+                if (await tryCandidates(runUrls, "favicon.run")) return;
+                if (await tryCandidates(imUrls, "a.favicon.im")) return;
+                if (await tryCandidates(nativeUrls, "native /favicon.ico")) return;
+
+                appendLog(`[WARN] No auto icon found for ${domain}, select manually if needed.`);
+            } finally {
+                isFetchingIcon = false;
+            }
+        }
+
+        function applyLimits(pkgLen, labelLen) {
+            if (typeof pkgLen === "number" && pkgLen > 0) {
+                maxPackageLength = pkgLen;
+                const pkgInput = document.getElementById('appPackage');
+                if (pkgInput) {
+                    pkgInput.maxLength = maxPackageLength;
+                    normalizePackageInput();
+                    if (pkgInput.value.length > maxPackageLength) {
+                        pkgInput.value = pkgInput.value.slice(0, maxPackageLength);
+                    }
+                }
+            }
+
+            if (typeof labelLen === "number" && labelLen > 0) {
+                maxLabelLength = labelLen;
+                const nameInput = document.getElementById('appName');
+                if (nameInput) {
+                    nameInput.maxLength = maxLabelLength;
+                    if (nameInput.value.length > maxLabelLength) {
+                        nameInput.value = nameInput.value.slice(0, maxLabelLength);
+                    }
+                }
+            }
+        }
+
+        function enforceInputLimits() {
+            const pkgInput = document.getElementById('appPackage');
+            if (pkgInput) {
+                normalizePackageInput();
+                if (typeof maxPackageLength === "number" && pkgInput.value.length > maxPackageLength) {
+                    pkgInput.value = pkgInput.value.slice(0, maxPackageLength);
+                }
+            }
+
+            const nameInput = document.getElementById('appName');
+            if (nameInput && typeof maxLabelLength === "number" && nameInput.value.length > maxLabelLength) {
+                nameInput.value = nameInput.value.slice(0, maxLabelLength);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const cfgTextarea = document.getElementById('configContent');
+            const cachedConfig = localStorage.getItem(CONFIG_STORAGE_KEY);
+            if (cfgTextarea && typeof cachedConfig === "string" && cachedConfig.trim().length > 0) {
+                cfgTextarea.value = cachedConfig;
+            }
+
+            const pkgInput = document.getElementById('appPackage');
+            const nameInput = document.getElementById('appName');
+            const urlInput = document.getElementById('appUrl');
+
+            if (pkgInput) {
+                pkgInput.addEventListener('input', enforceInputLimits);
+                pkgInput.addEventListener('paste', () => setTimeout(enforceInputLimits, 0));
+            }
+            if (nameInput) {
+                nameInput.addEventListener('input', enforceInputLimits);
+                nameInput.addEventListener('paste', () => setTimeout(enforceInputLimits, 0));
+            }
+            if (urlInput) {
+                urlInput.addEventListener('input', () => {
+                    normalizeUrlInput(false);
+                    scheduleIconFetch(urlInput.value);
+                });
+                urlInput.addEventListener('paste', () => setTimeout(() => {
+                    normalizeUrlInput(false);
+                    scheduleIconFetch(urlInput.value);
+                }, 0));
+            }
+
+            if (localStorage.getItem('sdkMin')) {
+                document.getElementById('sdkMin').value = localStorage.getItem('sdkMin');
+            }
+            if (localStorage.getItem('sdkMax')) {
+                document.getElementById('sdkMax').value = localStorage.getItem('sdkMax');
+            }
+
+            const alreadyInitialized = localStorage.getItem(CONFIG_INIT_KEY) === "true"
+                && typeof localStorage.getItem(CONFIG_STORAGE_KEY) === "string"
+                && localStorage.getItem(CONFIG_STORAGE_KEY).trim().length > 0;
+
+            if (!alreadyInitialized && window.AndroidBridge && typeof window.AndroidBridge.requestDefaultConfig === "function") {
+                window.AndroidBridge.requestDefaultConfig();
+            }
+
+            const resizeHandle = document.getElementById('configResizeHandle');
+            if (resizeHandle && cfgTextarea) {
+                let startY = 0;
+                let startHeight = 0;
+
+                const onPointerMove = (e) => {
+                    const nextHeight = Math.max(140, Math.min(window.innerHeight * 0.6, startHeight + (e.clientY - startY)));
+                    cfgTextarea.style.height = nextHeight + 'px';
+                };
+
+                const onPointerUp = () => {
+                    window.removeEventListener('pointermove', onPointerMove);
+                    window.removeEventListener('pointerup', onPointerUp);
+                    window.removeEventListener('pointercancel', onPointerUp);
+                };
+
+                resizeHandle.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    startY = e.clientY;
+                    startHeight = cfgTextarea.getBoundingClientRect().height;
+                    window.addEventListener('pointermove', onPointerMove);
+                    window.addEventListener('pointerup', onPointerUp);
+                    window.addEventListener('pointercancel', onPointerUp);
+                });
+            }
+        });
+
+        function setApkMetadata(labelInfo, packageName) {
+            let pkgLen = null;
+            let lblLen = null;
+
+            if (typeof packageName === "string" && packageName.trim().length > 0) {
+                pkgLen = packageName.trim().length;
+            }
+
+            if (typeof labelInfo === "number" && labelInfo > 0) {
+                lblLen = labelInfo;
+            } else if (typeof labelInfo === "string" && labelInfo.trim().length > 0) {
+                lblLen = labelInfo.trim().length;
+            }
+
+            applyLimits(pkgLen, lblLen);
+        }
+
+        function setDefaultConfigContent(configText) {
+            if (typeof configText !== "string" || configText.trim().length === 0) return;
+            skeletonConfigText = configText;
+
+            const existingSaved = localStorage.getItem(CONFIG_STORAGE_KEY);
+            const isInitialized = localStorage.getItem(CONFIG_INIT_KEY) === "true";
+
+            if (!isInitialized || !existingSaved || existingSaved.trim().length === 0) {
+                localStorage.setItem(CONFIG_STORAGE_KEY, configText);
+                localStorage.setItem(CONFIG_INIT_KEY, "true");
+                const cfgTextarea = document.getElementById('configContent');
+                if (cfgTextarea) {
+                    cfgTextarea.value = configText;
+                }
+            }
+        }
+
+        function autoSaveSettings() {
+            const min = document.getElementById('sdkMin').value.trim();
+            const max = document.getElementById('sdkMax').value.trim();
+            if (min !== '') localStorage.setItem('sdkMin', min); else localStorage.removeItem('sdkMin');
+            if (max !== '') localStorage.setItem('sdkMax', max); else localStorage.removeItem('sdkMax');
+        }
+
+        function syncUrlIntoConfigTextarea() {
+            const urlVal = normalizeUrlInput(true).trim();
+            if (!urlVal) return;
+
+            const cfgTextarea = document.getElementById('configContent');
+            const escapedUrl = urlVal.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+            cfgTextarea.value = cfgTextarea.value.replace(
+                /(\bstartURL\s*:\s*)(["'])[^"']*\2/i,
+                `$1"${escapedUrl}"`
+            );
+        }
+
+        const modal = document.getElementById('configModalOverlay');
+        document.getElementById('openConfigModal').onclick = () => {
+            document.getElementById('configContent').value = getSavedOrSkeletonConfig();
+            syncUrlIntoConfigTextarea();
+            modal.style.display = 'flex';
+        };
+        document.getElementById('closeModal').onclick = () => {
+            document.getElementById('configContent').value = getSavedOrSkeletonConfig();
+            modal.style.display = 'none';
+        };
+        document.getElementById('saveConfig').onclick = () => {
+            const updatedConfig = document.getElementById('configContent').value;
+            localStorage.setItem(CONFIG_STORAGE_KEY, updatedConfig);
+            localStorage.setItem(CONFIG_INIT_KEY, "true");
+            modal.style.display = 'none';
+        };
+
+        function toggleBuildSettings(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('buildSettingsDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        window.onclick = function(event) {
+            const dropdown = document.getElementById('buildSettingsDropdown');
+            const btn = document.getElementById('openBuildSettings');
+            if (dropdown && btn && !dropdown.contains(event.target) && event.target !== btn && !btn.contains(event.target)) {
+                dropdown.style.display = 'none';
+            }
+        };
+
+        function previewIcon(event) {
+            if (iconFetchTimer) {
+                clearTimeout(iconFetchTimer);
+                iconFetchTimer = null;
+            }
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    manualIconSelected = true;
+                    selectedIconBase64 = e.target.result || "";
+                    setIconPreview(selectedIconBase64, true);
+                    appendLog(`[INFO] Manual icon selected (${file.name || "device file"}).`);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function appendLog(msg) {
+            const logsBox = document.getElementById('logsBox');
+            logsBox.innerHTML += `<br>${msg}`;
+            logsBox.scrollTop = logsBox.scrollHeight;
+        }
+
+        function setAppReadyForInstall() {
+            const installBtn = document.getElementById('installBtn');
+            setStatusState("Status: SUCCESS", STATUS_GREEN, false);
+            installBtn.classList.add('active');
+            installBtn.disabled = false;
+        }
+
+        function setBuildError(msg) {
+            appendLog(`[ERROR] ${msg}`);
+            setStatusState("Status: ERROR", STATUS_RED, false);
+        }
+
+        function startBuild() {
+            if (iconFetchTimer) {
+                clearTimeout(iconFetchTimer);
+                iconFetchTimer = null;
+            }
+            normalizeUrlInput(false);
+            syncUrlIntoConfigTextarea();
+            enforceInputLimits();
+
+            const logsBox = document.getElementById('logsBox');
+            const installBtn = document.getElementById('installBtn');
+
+            const rawName = document.getElementById('appName').value.trim();
+            const rawPkg = normalizePackageInput().trim();
+
+            const appName = typeof maxLabelLength === "number" ? rawName.slice(0, maxLabelLength) : rawName;
+            const appPackage = (typeof maxPackageLength === "number" ? rawPkg.slice(0, maxPackageLength) : rawPkg).toLowerCase();
+            const appUrl = normalizeUrlInput(true).trim();
+            const configContent = document.getElementById('configContent').value;
+            const sdkMin = document.getElementById('sdkMin').value.trim();
+            const sdkMax = document.getElementById('sdkMax').value.trim();
+
+            localStorage.setItem(CONFIG_STORAGE_KEY, configContent);
+            localStorage.setItem(CONFIG_INIT_KEY, "true");
+
+            installBtn.classList.remove('active');
+            installBtn.disabled = true;
+
+            setStatusState("Status: Working...", STATUS_GREEN, true);
+            logsBox.innerHTML = `[INFO] Starting local build (${selectedApkName}) | min:${sdkMin || "default"}, max:${sdkMax || "default"}`;
+
+            if (window.AndroidBridge && typeof window.AndroidBridge.startCreatingApp === "function") {
+                window.AndroidBridge.startCreatingApp(
+                    appName,
+                    appPackage,
+                    selectedIconBase64,
+                    appUrl,
+                    configContent,
+                    sdkMin,
+                    sdkMax,
+                    importedApkBase64
+                );
+                return;
+            }
+
+            appendLog("[WARN] AndroidBridge not found.");
+        }
+
+        function resetBuild() {
+            if (iconFetchTimer) {
+                clearTimeout(iconFetchTimer);
+                iconFetchTimer = null;
+            }
+
+            const installBtn = document.getElementById('installBtn');
+
+            selectedApkName = "assets/skeleton.apk";
+            importedApkBase64 = "";
+            lastFetchedDomain = "";
+            isFetchingIcon = false;
+
+            ['appName', 'appPackage', 'appUrl', 'sdkMin', 'sdkMax'].forEach((id) => {
+                document.getElementById(id).value = "";
+            });
+
+            localStorage.removeItem('sdkMin');
+            localStorage.removeItem('sdkMax');
+            resetConfigToSkeletonDefault();
+            document.getElementById('iconFileInput').value = "";
+            clearIconPreview();
+
+            setStatusState("Status: OFF", STATUS_RED, false);
+            setInitialLogs();
+
+            installBtn.classList.remove('active');
+            installBtn.disabled = true;
+
+            if (window.AndroidBridge && typeof window.AndroidBridge.reloadSkeletonMetadata === "function") {
+                window.AndroidBridge.reloadSkeletonMetadata();
+            }
+        }
+
+        function installApp() {
+            if (window.AndroidBridge && typeof window.AndroidBridge.installApp === "function") {
+                window.AndroidBridge.installApp();
+            } else {
+                alert("Connect AndroidBridge.installApp() to start installation.");
+            }
+        }
+    </script>
+</body>
+</html>
